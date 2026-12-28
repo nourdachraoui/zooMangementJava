@@ -1,10 +1,11 @@
 package tn.esprit.gestionzoo.entities;
 
 import tn.esprit.gestionzoo.exceptions.InvalidAgeException;
+import tn.esprit.gestionzoo.interfaces.Carnivore;
 
 import java.util.Objects;
 
-public abstract class Aquatic extends Animal {
+public abstract class Aquatic extends Animal implements Carnivore<Food> {
 
     private String habitat;
 
@@ -17,6 +18,11 @@ public abstract class Aquatic extends Animal {
 
     public String getHabitat() {
         return habitat;
+    }
+
+    @Override
+    public void eatMeat(Food meat) {
+        System.out.println(getName() + " eats meat: " + meat);
     }
 
     @Override

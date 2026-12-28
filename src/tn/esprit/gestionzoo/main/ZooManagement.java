@@ -9,6 +9,9 @@ import tn.esprit.gestionzoo.exceptions.ZooFullException;
 import tn.esprit.gestionzoo.exceptions.InvalidAgeException;
 
 import java.util.Scanner;
+import tn.esprit.gestionzoo.entities.Aquatic;
+import tn.esprit.gestionzoo.entities.Food;
+
 
 public class ZooManagement {
 
@@ -162,6 +165,21 @@ public class ZooManagement {
                 System.out.println(dolphin);
                 System.out.println(penguin);
                 System.out.println(penguin2);
+                // Prosit 8: test the feeding methods.
+                System.out.println("\n--- Feeding aquatic animals ---");
+
+// Aquatic is abstract, so we use a Dolphin through an Aquatic reference.
+                Aquatic aquatic = dolphin;
+                aquatic.eatMeat(Food.MEAT);
+
+                penguin.eatMeat(Food.MEAT);
+
+                System.out.println("\n--- Feeding terrestrial animals ---");
+
+                terrestrial.eatMeat(Food.MEAT);
+                terrestrial.eatPlant(Food.PLANT);
+                terrestrial.eatPlantAndMeet(Food.BOTH);
+
 
                 myZoo.addAquaticAnimal(dolphin);
                 myZoo.addAquaticAnimal(penguin);
